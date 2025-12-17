@@ -16,7 +16,7 @@ export class LoginService {
 
   async login(loginDto: LoginDto): Promise<{ access_token: string }> {
     const user = await this.userRepository.findOne({
-      where: { email: loginDto.email },
+      where: { username: loginDto.username },
     });
 
     if (!user) {
@@ -32,7 +32,7 @@ export class LoginService {
       throw new UnauthorizedException('Invalid credentials');
     }
 
-    const payload = { sub: user.id, email: user.email };
+    const payload = { sub: user.id, username: user.username };
     const access_token = await this.jwtService.signAsync(payload);
 
     return { access_token };
