@@ -3,6 +3,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { LoginModule } from './login/login.module';
+import { TasksModule } from './tasks/tasks.module';
 
 @Module({
   imports: [
@@ -13,6 +14,7 @@ import { LoginModule } from './login/login.module';
       synchronize: true,
     }),
     LoginModule,
+    TasksModule,
   ],
   controllers: [AppController],
   providers: [AppService],
