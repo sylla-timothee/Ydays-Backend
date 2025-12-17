@@ -34,7 +34,7 @@ describe('LoginController', () => {
 
   describe('login', () => {
     it('should return JWT token when credentials are valid', async () => {
-      const loginDto = { email: 'test@example.com', password: 'password123' };
+      const loginDto = { username: 'test', password: 'password123' };
       const result = { access_token: 'jwt-token-example' };
 
       mockLoginService.login.mockResolvedValue(result);
@@ -45,7 +45,7 @@ describe('LoginController', () => {
     });
 
     it('should call loginService.login with correct parameters', async () => {
-      const loginDto = { email: 'user@test.com', password: 'securePass' };
+      const loginDto = { username: 'test', password: 'securePass' };
       const result = { access_token: 'token123' };
 
       mockLoginService.login.mockResolvedValue(result);
@@ -54,13 +54,13 @@ describe('LoginController', () => {
 
       expect(mockLoginService.login).toHaveBeenCalledWith(loginDto);
       expect(mockLoginService.login).toHaveBeenCalledWith({
-        email: 'user@test.com',
+        username: 'test',
         password: 'securePass',
       });
     });
 
     it('should throw UnauthorizedException when credentials are invalid', async () => {
-      const loginDto = { email: 'test@example.com', password: 'wrongpassword' };
+      const loginDto = { username: 'test', password: 'wrongpassword' };
 
       mockLoginService.login.mockRejectedValue(
         new UnauthorizedException('Invalid credentials'),
@@ -75,7 +75,7 @@ describe('LoginController', () => {
     });
 
     it('should handle different email formats', async () => {
-      const loginDto = { email: 'admin@company.co.uk', password: 'admin123' };
+      const loginDto = { username: 'testanotherone', password: 'admin123' };
       const result = { access_token: 'admin-token' };
 
       mockLoginService.login.mockResolvedValue(result);
@@ -87,7 +87,7 @@ describe('LoginController', () => {
     });
 
     it('should propagate service errors', async () => {
-      const loginDto = { email: 'test@example.com', password: 'password123' };
+      const loginDto = { username: 'testanotherone', password: 'password123' };
       const error = new Error('Database connection failed');
 
       mockLoginService.login.mockRejectedValue(error);
