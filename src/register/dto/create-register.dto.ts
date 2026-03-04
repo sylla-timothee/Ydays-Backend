@@ -2,17 +2,11 @@ import { IsEmail, IsNotEmpty } from 'class-validator';
 
 export class CreateRegisterDto {
   @IsNotEmpty()
-  id: number;
-
-  @IsNotEmpty()
-  name: string;
+  name!: string;
 
   @IsEmail()
-  email: string;
+  email!: string;
 
   @IsNotEmpty()
-  password: string;
-
-  @IsNotEmpty()
-  createdAt: Date;
+  password!: string;
 }

@@ -16,12 +16,13 @@ export class RegisterService {
 
   async create(createRegisterDto: CreateRegisterDto) {
     try {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
-      const hashedPassword = await bcrypt.hash(createRegisterDto.password, 10);
+      const hashedPassword: string = await bcrypt.hash(
+        createRegisterDto.password,
+        10,
+      );
 
       const newUser = this.userRepository.create({
         name: createRegisterDto.name,
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
         password: hashedPassword,
         createdAt: new Date(),
       });
@@ -42,9 +43,8 @@ export class RegisterService {
   async update(id: number, updateRegisterDto: UpdateRegisterDto) {
     try {
       // Si un nouveau mot de passe est fourni, le hasher
-      if (updateRegisterDto.password) {
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
-        updateRegisterDto.password = await (bcrypt as any).hash(
+      if (updateRegisterDto.password !== undefined) {
+        updateRegisterDto.password = await bcrypt.hash(
           updateRegisterDto.password,
           10,
         );

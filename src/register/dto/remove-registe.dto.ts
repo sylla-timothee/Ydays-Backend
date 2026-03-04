@@ -1,3 +1,3 @@
 export class RemoveRegisterDto {
-  id: number;
+  id!: number;
 }
