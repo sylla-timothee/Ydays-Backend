@@ -6,12 +6,6 @@ import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import csurf from 'csurf';
 
-/**
- * @function bootstrap
- * @description Initializes and starts the NestJS application.
- * Configures global validation pipes, security middleware (Helmet, CORS, CSRF),
- * and starts listening on the selected port.
- */
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const configuration = app.get(ConfigService);

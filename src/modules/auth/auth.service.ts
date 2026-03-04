@@ -11,13 +11,6 @@ export class AuthService {
     private jwtService: JwtService,
   ) {}
 
-  /**
-   * @function validateUser
-   * @description Checks if a user exists with matching email and validates password.
-   * @param mail The user's email
-   * @param pass The user's plain-text password
-   * @returns Clean user object without password if successful, null otherwise
-   */
   async validateUser(mail: string, pass: string): Promise<any> {
     const user = await this.usersService.findByEmail(mail);
     if (!user) {
@@ -29,17 +22,10 @@ export class AuthService {
       return null;
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { password, ...result } = user;
     return result;
   }
 
-  /**
-   * @function login
-   * @description Handles logic for user login and signs access token.
-   * @param loginDto login payload containing mail and password
-   * @returns object containing the access token
-   */
   async login(loginDto: LoginDto) {
     const user = await this.validateUser(loginDto.mail, loginDto.password);
 

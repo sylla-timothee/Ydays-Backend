@@ -21,12 +21,6 @@ export class UsersService {
     return this.usersRepository.find();
   }
 
-  /**
-   * @function findOne
-   * @description Retrieves a single user by their ID.
-   * @param id The user ID
-   * @returns The user entity
-   */
   async findOne(id: string): Promise<User> {
     const user = await this.usersRepository.findOneBy({ id });
     if (!user) {
@@ -35,12 +29,6 @@ export class UsersService {
     return user;
   }
 
-  /**
-   * @function findByEmail
-   * @description Retrieves a single user by their email address. Required for authentication.
-   * @param email The user email
-   * @returns The user entity or null if not found
-   */
   async findByEmail(email: string): Promise<User | null> {
     return this.usersRepository.findOneBy({ email });
   }
