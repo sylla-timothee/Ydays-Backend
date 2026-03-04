@@ -3,6 +3,7 @@ import {
   InternalServerErrorException,
   NotFoundException,
 } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { CreateRegisterDto } from './dto/create-register.dto';
 import { UpdateRegisterDto } from './dto/update-register.dto';
@@ -12,7 +13,11 @@ import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class RegisterService {
-  constructor(private readonly userRepository: Repository<User>) {}
+  constructor(
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-call
+    @InjectRepository(User)
+    private readonly userRepository: Repository<User>,
+  ) {}
 
   async create(createRegisterDto: CreateRegisterDto) {
     try {

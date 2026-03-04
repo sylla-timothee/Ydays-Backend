@@ -17,12 +17,12 @@ export class PasswordService {
     // Configuration du transporteur mail
     // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
     this.transporter = nodemailer.createTransport({
-      host: 'example.com',
+      host: 'smtp.ethereal.email',
       port: 587,
       secure: false,
       auth: {
         user: 'forcea@example.com',
-        pass: 'password',
+        pass: process.env.EMAIL_PASSWORD,
       },
     });
   }
@@ -58,10 +58,10 @@ export class PasswordService {
     try {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
       const info = await this.transporter.sendMail({
-        from: '"Maddison Foo Koch" <maddison53@ethereal.email>',
+        from: '"Forcea" <forcea@ethereal.email>',
         to,
         subject: 'Réinitialisation du mot de passe',
-        text: 'Cliquez sur le lien suivant pour réinitialiser votre mot de passe',
+        text: `Cliquez sur le lien suivant pour réinitialiser votre mot de passe: forcea/api/v1/user/password/:${id}`,
         html: `<p>Cliquez sur le lien suivant pour réinitialiser votre mot de passe</p><br><a href='forcea/api/v1/user/password/:${id}'>Cliquez ici</a>`,
       });
       // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
