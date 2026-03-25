@@ -1,7 +1,7 @@
 import { IsEmail, IsNotEmpty } from 'class-validator';
 
 export class UpdatePasswordDto {
-  id!: number;
+  id!: string;
 
   @IsEmail()
   email!: string;

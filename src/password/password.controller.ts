@@ -26,12 +26,10 @@ export class PasswordForgottenController {
     @Param('id') id: number,
     @Body('email') email: string,
   ) {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
     const info = await this.passwordForgottenService.sendEmail(email, id);
 
     return {
       message: 'Email envoyé avec succès',
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
       mailInfo: info.messageId,
     };
   }

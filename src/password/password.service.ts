@@ -5,18 +5,18 @@ import {
 } from '@nestjs/common';
 import { Repository } from 'typeorm';
 import { UpdatePasswordDto } from './dto/update-password.dto';
-import { User } from './entities/user.entity';
+import { User } from '../modules/users/entities/user.entity';
 import * as bcrypt from 'bcrypt';
-import * as nodemailer from 'nodemailer';
+import { createTransport, Transporter } from 'nodemailer';
 
 @Injectable()
 export class PasswordService {
-  private transporter;
+  private transporter: Transporter;
 
   constructor(private readonly userRepository: Repository<User>) {
     // Configuration du transporteur mail
     // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
-    this.transporter = nodemailer.createTransport({
+    this.transporter = createTransport({
       host: 'smtp.ethereal.email',
       port: 587,
       secure: false,
@@ -66,11 +66,11 @@ export class PasswordService {
       });
       // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
       console.log('Mail envoyé', info.messageId);
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-return
-      return info;
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
+      return { messageId: info.messageId };
     } catch (error) {
       console.error(error);
-      throw new InternalServerErrorException('Impossible d’envoyer l’email');
+      throw new InternalServerErrorException("Impossible d'envoyer l'email");
     }
   }
 }

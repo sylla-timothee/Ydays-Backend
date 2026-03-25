@@ -7,8 +7,8 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { CreateRegisterDto } from './dto/create-register.dto';
 import { UpdateRegisterDto } from './dto/update-register.dto';
-import { RemoveRegisterDto } from './dto/remove-registe.dto';
-import { User } from './entities/user.entity';
+import { RemoveRegisterDto } from './dto/remove-register.dto';
+import { User } from '../modules/users/entities/user.entity';
 import * as bcrypt from 'bcrypt';
 
 @Injectable()
@@ -27,9 +27,10 @@ export class RegisterService {
       );
 
       const newUser = this.userRepository.create({
-        name: createRegisterDto.name,
+        firstName: createRegisterDto.firstName,
+        lastName: createRegisterDto.lastName,
+        email: createRegisterDto.email,
         password: hashedPassword,
-        createdAt: new Date(),
       });
 
       await this.userRepository.save(newUser);
@@ -45,7 +46,7 @@ export class RegisterService {
       );
     }
   }
-  async update(id: number, updateRegisterDto: UpdateRegisterDto) {
+  async update(id: string, updateRegisterDto: UpdateRegisterDto) {
     try {
       // Si un nouveau mot de passe est fourni, le hasher
       if (updateRegisterDto.password !== undefined) {
